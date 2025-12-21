@@ -1,0 +1,18 @@
+#include <stdio.h>
+
+int main(){
+    int a, b, borrow;
+
+    printf("Enter two integers: ");
+    scanf("%d %d", &a, &b);
+
+    
+    while (b != 0) {
+        borrow = (~a) & b; 
+        a = a ^ b;         
+        b = borrow << 1;   
+    }
+
+    printf("Result = %d\n", a);
+    return 0;
+}
