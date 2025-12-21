@@ -1,0 +1,46 @@
+#include <stdio.h>
+
+int main(){
+    int a, b;
+
+    printf("Enter two numbers: ");
+    scanf("%d %d", &a, &b);
+
+    printf("\nOriginal values:\n");
+    printf("a = %d, b = %d\n", a, b);
+
+    //Using a temporary variable
+
+    int temp = a;
+    a = b;
+    b = temp;
+    printf("\nAfter swapping using temporary variable:\n");
+    printf("a = %d, b = %d\n", a, b);
+
+    //Using arithmetic operations
+
+    a = a + b;
+    b = a - b;
+    a = a - b;
+    printf("\nAfter swapping using arithmetic operations:\n");
+    printf("a = %d, b = %d\n", a, b);
+
+    //Using bitwise XOR
+
+    a = a ^ b;
+    b = a ^ b;
+    a = a ^ b;
+    printf("\nAfter swapping using bitwise XOR:\n");
+    printf("a = %d, b = %d\n", a, b);
+
+    //Using pointers
+
+    int *p1 = &a;
+    int *p2 = &b;
+    int temp2 = *p1;
+    *p1 = *p2;
+    *p2 = temp2;
+    printf("\nAfter swapping using pointers:\n");
+    printf("a = %d, b = %d\n", a, b);
+    return 0;
+}
