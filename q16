@@ -1,0 +1,41 @@
+#include <stdio.h>
+
+int main(){
+    int n, pos, value;
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    int arr[100];
+
+    printf("Enter %d elements:\n", n);
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    printf("\nOriginal array:\n");
+    for (int i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+
+    printf("\nWhere do you want to insert the element?(enter 1 to %d)-",n);
+    scanf("%d",&pos);
+
+    printf("Enter the element to insert: ");
+    scanf("%d", &value);
+
+    arr[n]=arr[n-1];
+
+    for(int i=n-1;i>pos;i--){
+        arr[i]=arr[i-1];
+    }
+
+    arr[pos-1]=value;
+    n++;
+
+    printf("\nArray after insertion:\n");
+    for (int i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    return 0;
+}
