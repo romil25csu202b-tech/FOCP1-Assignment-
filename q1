@@ -1,0 +1,26 @@
+#include <stdio.h>
+int main(){
+    int num,remainder,valuesaver,sum=0,valuesaver2;
+    double power;
+    printf("Enter the number:");
+    scanf("%d",&num);
+    valuesaver=num;
+    valuesaver2=num;
+    int digit=0;
+    for(;valuesaver>0;valuesaver/=10){
+        digit++;
+    }
+    for(;num>0;num/=10){
+        remainder=num%10;
+        power=pow(remainder,digit);
+        sum=sum+power;
+    }
+    printf("sum=%d\n",sum);
+    if(valuesaver2==sum){
+    printf("armstrong");
+    }
+    else{
+    printf("not armstrong");
+    }
+    return 0;
+}
