@@ -1,0 +1,35 @@
+#include <stdio.h>
+
+int main(){
+    int n, pos;
+
+    printf("Enter the number of elements: ");
+    scanf("%d", &n);
+
+    int arr[100];
+
+    printf("Enter %d elements:\n", n);
+    for (int i = 0; i < n; i++) {
+        scanf("%d", &arr[i]);
+    }
+
+    printf("\nOriginal array:\n");
+    for (int i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+
+    printf("\nWhere do you want to delete the element?(enter 1 to %d)-",n);
+    scanf("%d",&pos);
+
+    for(int i=pos-1;i<=n;i++){
+        arr[i]=arr[i+1];
+    }
+
+    n--;
+
+    printf("\nArray after deletion:\n");
+    for (int i = 0; i < n; i++) {
+        printf("%d ", arr[i]);
+    }
+    return 0;
+}
